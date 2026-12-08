@@ -2,7 +2,7 @@
 
 **Live:** https://vadim-ops8.github.io/
 
-A single site: the portfolio on the home page and eight live demo projects in subfolders. **All brands are fictional.**
+A single site: the portfolio on the home page and nine live demo projects in subfolders. **All brands are fictional.**
 
 | Path | What it is |
 |---|---|
@@ -15,6 +15,7 @@ A single site: the portfolio on the home page and eight live demo projects in su
 | `/taip/` | **Taip** — Ukrainian typing speed test: WPM, chart, keyboard error heatmap |
 | `/verkh/` | **Verkh** — mountain route: procedural topographic map, elevation profile synced with the map, gear checklist |
 | `/kolir/` | **Kolir** — poster generator: OKLCH palettes, four styles, history, PNG export |
+| `/hlyna/` | **Hlyna** — handmade ceramics online store: catalogue with filters, product page with magnifier and glaze variants, cart with bundle discount, promo code and free-shipping bar, checkout, wishlist, search |
 | `/work/<project>/` | Case study screenshots (WebP): Ukrainian in the root, English in `en/` |
 
 ## Tech

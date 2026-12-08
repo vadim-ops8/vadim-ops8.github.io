@@ -316,6 +316,16 @@ const WORKS = [
       ["Шарнірна модель", "Ієрархія плеча, ліктя й плафона — плафон компенсує нахил і світить вниз."],
       ["PBR-покриття", "Матовий, латунь, хром: metalness і roughness плюс відображення оточення."],
       ["Інтерфейс у тон світла", "Кнопка, логотип і заголовок забарвлюються в поточну температуру лампи."]] },
+  { slug: "hlyna", title: "Глина", kind: "Інтернет-магазин · кераміка", year: "2026", url: "hlyna/", host: "hlyna.demo", color: "#5FB79A", shape: "vase",
+    what: "Магазин посуду ручної роботи: каталог із фільтрами, сторінка товару з лупою й варіантами глазурі, кошик зі знижкою за набір, промокодом і шкалою до безкоштовної доставки.",
+    tags: ["E-commerce", "Каталог і фільтри", "Кошик", "Оформлення", "SPA"],
+    role: "Дизайн, розробка", stack: "HTML, CSS, JS", time: "3 дні",
+    task: "Кераміка ручної роботи продається очима: покупцеві треба роздивитися фактуру, зрозуміти розмір і повірити, що чашка доїде цілою. Водночас магазин має піднімати середній чек.",
+    solution: "Товар — головний: великі фото, друге фото при наведенні, лупа на сторінці товару. Середній чек піднімають блок «Доповніть набір» зі знижкою −10%, шкала до безкоштовної доставки й подарункове пакування. Усе в одному SPA без перезавантажень.",
+    feats: [["Фільтри без перезавантаження", "Категорія, глазур, ціна, «закінчуються» — з чипами й лічильником."],
+      ["Сторінка товару", "Галерея з лупою, варіанти глазурі, залишок на складі й дата доставки."],
+      ["Кошик, що продає", "Знижка за набір, промокод, пакування, шкала до безкоштовної доставки."],
+      ["Оформлення", "Маска телефону, три способи доставки, валідація, обране й пошук."]] },
   { slug: "gul", title: "Гул", kind: "Фестиваль електронної музики", year: "2026", url: "gul/", host: "gul.demo", color: "#B79CFF", shape: "wave",
     what: "Сайт фестивалю, що звучить: техно-луп синтезується в браузері, а заголовок і візуалізатор «дихають» у ритм. Лайнап, розклад сцен і квитки.",
     tags: ["WebAudio", "Синтез звуку", "Canvas", "GSAP ScrollTrigger", "Змінний шрифт"],
@@ -658,6 +668,10 @@ const SHAPES = {
     x.beginPath(); x.moveTo(cx - r * 1.1, cy + r * .75); x.bezierCurveTo(cx - r * .6, cy + r * .2, cx - r * .4, cy - r * .3, cx - r * .2, cy - r * .62); x.stroke(); x.setLineDash([]); x.globalCompositeOperation = "source-over"; },
   palette: (x, w, h) => { const { cx, cy, r } = R(w, h); x.globalAlpha = .75;
     [[-.38, -.25], [.38, -.25], [0, .4]].forEach(([dx, dy]) => { x.beginPath(); x.arc(cx + dx * r, cy + dy * r, r * .62, 0, 7); x.fill(); }); x.globalAlpha = 1; },
+  vase: (x, w, h) => { const { cx, cy, r } = R(w, h); x.beginPath(); x.moveTo(cx - r * .2, cy - r * 1.05); x.lineTo(cx + r * .2, cy - r * 1.05);
+    x.bezierCurveTo(cx + r * .22, cy - r * .55, cx + r * .85, cy - r * .35, cx + r * .8, cy + r * .3); x.bezierCurveTo(cx + r * .76, cy + r * .8, cx + r * .45, cy + r * 1.05, cx, cy + r * 1.05);
+    x.bezierCurveTo(cx - r * .45, cy + r * 1.05, cx - r * .76, cy + r * .8, cx - r * .8, cy + r * .3); x.bezierCurveTo(cx - r * .85, cy - r * .35, cx - r * .22, cy - r * .55, cx - r * .2, cy - r * 1.05); x.fill();
+    x.globalCompositeOperation = "destination-out"; x.lineWidth = r * .05; [0, .18, .36].forEach(d => { x.beginPath(); x.ellipse(cx, cy + r * (.1 + d), r * .78, r * .08, 0, 0, Math.PI); x.stroke(); }); x.globalCompositeOperation = "source-over"; },
   ring: (x, w, h) => { const cx = w * .5, cy = mobile ? h * .3 : h * .45, r = Math.min(w, h) * .38; x.lineWidth = r * .04;
     for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(cx, cy, r * (1 - i * .22), 0, 7); x.stroke(); } },
   at: (x, w, h) => { x.font = `800 ${mobile ? w * .7 : h * .78}px Commissioner, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("@", mobile ? w * .5 : w * .72, mobile ? h * .3 : h * .42); }
