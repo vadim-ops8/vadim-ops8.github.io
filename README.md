@@ -1,38 +1,34 @@
-# Портфоліо — Вадим Якимчук
+# Vadym Yakymchuk — Portfolio
 
-Один сайт: портфоліо на головній і вісім живих демо-проєктів у підпапках. **Усі бренди вигадані.**
+**Live:** https://vadim-ops8.github.io/
 
-| Шлях | Що це |
+A single site: the portfolio on the home page and eight live demo projects in subfolders. **All brands are fictional.**
+
+| Path | What it is |
 |---|---|
-| `/` | Портфоліо: WebGL-частинки (сфера → емблеми проєктів), плавний скрол, шейдерні прев'ю, кейси |
-| `/promin/` | ПРОМІНЬ — 3D-конфігуратор лампи на Three.js: шарніри, покриття, температура світла з тінями |
-| `/gul/` | ГУЛ — фестиваль: синтезований у браузері техно-луп, візуалізатор, розклад сцен, квитки |
-| `/kvanta/` | KVANTA — лендинг з живим дашбордом; `/kvanta/app.html` — кабінет: надходження, рахунки, податки |
-| `/zerno/` | ЗЕРНО — магазин кави: `kava.html?id=…` сторінка лоту, кошик-шухляда, `checkout.html` оформлення |
-| `/ferum/` | FERUM — автозапчастини: квіз на 3 кроки, VIN на першому екрані, ліди в Telegram |
-| `/taip/` | ТАЙП — тест швидкості друку українською: WPM, графік, карта помилок |
-| `/verkh/` | ВЕРХ — гірський маршрут: процедурна топокарта, профіль висот ↔ карта, чекліст рюкзака |
-| `/kolir/` | КОЛІР — генератор постерів: палітри OKLCH, 4 стилі, історія, експорт PNG |
-| `/work/<проєкт>/` | Скріншоти для кейсів (WebP): українські в корені, англійські в `en/` |
+| `/` | Portfolio: WebGL particles (sphere → project emblems), smooth scroll, shader previews, case studies |
+| `/promin/` | **Promin** — 3D desk lamp configurator on Three.js: joints, finishes, light temperature with real shadows |
+| `/gul/` | **Hul** — electronic music festival: a techno loop synthesised in the browser, visualiser, stage schedule, tickets |
+| `/kvanta/` | **Kvanta** — fintech landing page with a live dashboard; `/kvanta/app.html` — account area: payments, invoices, taxes |
+| `/zerno/` | **Zerno** — coffee roastery shop: lot pages `kava.html?id=…`, slide-out cart, 3-step `checkout.html` |
+| `/ferum/` | **Ferum** — auto parts lead generation: 3-step quiz, VIN on the first screen, leads to Telegram |
+| `/taip/` | **Taip** — Ukrainian typing speed test: WPM, chart, keyboard error heatmap |
+| `/verkh/` | **Verkh** — mountain route: procedural topographic map, elevation profile synced with the map, gear checklist |
+| `/kolir/` | **Kolir** — poster generator: OKLCH palettes, four styles, history, PNG export |
+| `/work/<project>/` | Case study screenshots (WebP): Ukrainian in the root, English in `en/` |
 
-## Що змінити під себе
-На початку `<script>` у `index.html`:
-- `ME.email`, `ME.telegram` — свої контакти (зараз заглушки);
-- `WORKS` — тексти кейсів і порядок робіт.
+## Tech
+Three.js (WebGL, custom shaders), GSAP + ScrollTrigger, Lenis, WebAudio, Canvas 2D, SVG, View Transitions API. No frameworks and no build step — plain HTML, CSS and JavaScript.
 
-## Технології
-Three.js (WebGL, шейдери), GSAP + ScrollTrigger, Lenis, WebAudio, Canvas 2D, SVG, View Transitions API. Без фреймворків і збірки — чисті HTML/CSS/JS.
+## Languages: EN / UA
+Every page has an EN / UA switcher. **English is the default**; the choice is remembered, and `?lang=uk` opens the Ukrainian version.
+- `i18n.js` — shared module: translates text and attributes from a dictionary and picks up content that appears on the fly (quizzes, cart, toasts).
+- `i18n/<project>.js` — UA → EN dictionaries for each site.
+- Elements marked `data-no-i18n` are not translated (e.g. the practice words in the Taip typing test).
 
-## Розміщення
-- **GitHub Pages**: працює все; заявки FERUM у демо-режимі.
-- **Netlify** (Import from Git): додатково `netlify/functions/lead.mjs` → Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, у `ferum/index.html` — `SITE.demo: false`).
+## Hosting
+- **GitHub Pages** — everything works; Ferum lead forms run in demo mode.
+- **Netlify** (optional) — additionally runs `netlify/functions/lead.mjs`, which forwards Ferum leads to Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`).
 
-## Фото
-Unsplash / Pexels (безкоштовні ліцензії, атрибуція не обов’язкова). 3D-сцена ПРОМЕНЯ й візуали ГУЛУ, KVANTA, ТАЙПУ згенеровані кодом.
-
-## Мови: UA / EN
-Кожна сторінка має перемикач EN / UA (унизу). **Англійська — мова за замовчуванням**; вибір запам’ятовується; `?lang=uk` у посиланні відкриває українську версію.
-- `i18n.js` — спільний модуль: перекладає текст і атрибути за словником, підхоплює вміст, що з’являється на ходу (квізи, кошик, тости).
-- `i18n/<проєкт>.js` — словники UA → EN для кожного сайту.
-- Щоб додати переклад нового рядка — допишіть пару в словник відповідного проєкту.
-- Елементи з атрибутом `data-no-i18n` не перекладаються (напр. слова в тесті друку ТАЙП).
+## Photos
+Unsplash / Pexels (free licences, attribution not required). The Promin 3D scene and the visuals of Hul, Kvanta and Taip are generated in code.
