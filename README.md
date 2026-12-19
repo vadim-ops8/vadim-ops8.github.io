@@ -15,6 +15,7 @@ A single site: the portfolio on the home page and nine live demo projects in sub
 | `/taip/` | **Taip** — Ukrainian typing speed test: WPM, chart, keyboard error heatmap |
 | `/verkh/` | **Verkh** — mountain route: procedural topographic map, elevation profile synced with the map, gear checklist |
 | `/kolir/` | **Kolir** — poster generator: OKLCH palettes, four styles, history, PNG export |
+| `/emal/` | **Emal** — dental clinic with an AI front-desk chatbot (Ema): answers from a knowledge base, books into the doctors' schedule via an in-chat slot picker, callback handoff, clinic log. Claude via `netlify/functions/emal-chat.mjs` (`ANTHROPIC_API_KEY`), scripted demo mode on GitHub Pages |
 | `/hlyna/` | **Hlyna** — handmade ceramics online store: catalogue with filters, product page with magnifier and glaze variants, cart with bundle discount, promo code and free-shipping bar, checkout, wishlist, search |
 | `/work/<project>/` | Case study screenshots (WebP): Ukrainian in the root, English in `en/` |
 

@@ -1,0 +1,9 @@
+{
+  "name": "vadym-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Static portfolio; dependencies are only for the optional Netlify functions.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}
