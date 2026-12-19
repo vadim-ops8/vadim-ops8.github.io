@@ -218,4 +218,6 @@ window.DEMO_APPS = [
   { id: "food", name: "Basilico" },
   { id: "money", name: "Wisp" },
   { id: "petalia", name: "Petalia" },
+  { id: "encore", name: "Encore" },
+  { id: "wordrush", name: "Wordrush" },
 ];

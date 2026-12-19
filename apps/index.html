@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App Demos</title>
-<meta name="description" content="Six mobile web app demos: barbershop booking, coffee ordering, fitness club, restaurant delivery a finance app with an AI coach and a Telegram Mini App flower shop. English / Ukrainian, installable PWAs.">
+<meta name="description" content="Eight app demos: five mobile web apps (barbershop, coffee shop, fitness, restaurant delivery, finance with an AI coach) and three Telegram Mini Apps (flower shop, event tickets, language game). English / Ukrainian.">
 <meta name="theme-color" content="#f4f1ec">
 <link rel="icon" href="food/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +33,8 @@
   .open { margin-top: 8px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
   .open svg { transition: transform .2s; }
   .card:hover .open svg { transform: translateX(3px); }
+  .grp { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 34px 0 16px; font-size: 22px; letter-spacing: -.02em; }
+  .grp small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
   footer a { color: inherit; }
   @media (max-width: 1060px) { .grid { grid-template-columns: repeat(2, 1fr); } }
@@ -45,7 +47,10 @@
     <div><div class="kick" data-t="kick"></div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p></div>
     <div class="langs" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="uk">Українська</button></div>
   </header>
+  <h2 class="grp"><span data-t="pwa"></span><small data-t="pwaS"></small></h2>
   <div class="grid" id="grid"></div>
+  <h2 class="grp"><span data-t="tgs"></span><small data-t="tgsS"></small></h2>
+  <div class="grid" id="grid-tg"></div>
   <footer><span data-t="note"></span><a href="../" data-t="back"></a></footer>
 </div>
 <script>
@@ -53,18 +58,22 @@
     { id: "barber", name: "Brass & Blade", c: "#1a1612", d: { en: "Barbershop booking: services, barbers, live slots, loyalty stamps.", uk: "Запис у барбершоп: послуги, майстри, вільний час, картка лояльності." } },
     { id: "cafe", name: "Moka Lane", c: "#eadfce", d: { en: "Coffee ordering: drink builder, pickup orders, stars rewards.", uk: "Замовлення кави: конструктор напою, самовивіз, бонусні зірки." } },
     { id: "fitness", name: "Forge", c: "#14181d", d: { en: "Fitness club: class schedule, booking, membership pass, progress.", uk: "Фітнес-клуб: розклад, запис на заняття, абонемент, прогрес." } },
-    { id: "petalia", name: "Petalia", c: "#f6dbe4", d: { en: "Telegram Mini App flower shop: bouquets, delivery slots, photo before delivery.", uk: "Квіткова крамниця як Telegram Mini App: букети, доставка, фото перед відправкою." } },
+    { id: "petalia", tg: true, name: "Petalia", c: "#f6dbe4", d: { en: "Telegram Mini App flower shop: bouquets, delivery slots, photo before delivery.", uk: "Квіткова крамниця як Telegram Mini App: букети, доставка, фото перед відправкою." } },
     { id: "money", name: "Wisp", c: "#e3e5f5", d: { en: "Personal finance with an AI coach: budgets, savings goals, tasks.", uk: "Фінансовий менеджер з AI-помічником: бюджети, цілі, задачі." } },
     { id: "food", name: "Basilico", c: "#f3e4d4", d: { en: "Italian restaurant: pizza builder, delivery tracking, table booking.", uk: "Італійський ресторан: конструктор піци, відстеження доставки, бронювання столика." } },
+    { id: "encore", tg: true, name: "Encore", c: "#1d1620", d: { en: "Concert & theatre tickets: interactive seat map, QR tickets, share to a chat.", uk: "Квитки на концерти й театр: схема залу, QR-квитки, поділитися в чат." } },
+    { id: "wordrush", tg: true, name: "Wordrush", c: "#efe6ff", d: { en: "Vocabulary game: timed lessons, streaks, weekly league with friends.", uk: "Гра для вивчення слів: уроки на час, серії днів, ліга з друзями." } },
   ];
   const T = {
-    en: { kick: "Mobile web apps · demos", h1: "Six apps you can try right now", lead: "Booking, ordering, memberships, delivery, personal finance with an AI coach and a Telegram Mini App — each one works like a real app, in English and Ukrainian, and installs to the home screen.", open: "Open the app", note: "Demo apps with fictional brands — no real payments or bookings.", back: "← Portfolio" },
-    uk: { kick: "Мобільні вебдодатки · демо", h1: "Шість додатків, які можна спробувати просто зараз", lead: "Запис, замовлення, абонементи, доставка, фінанси з AI-помічником і Telegram Mini App — кожен працює як справжній додаток, англійською та українською, і встановлюється на головний екран.", open: "Відкрити додаток", note: "Демододатки з вигаданими брендами — без реальних оплат і записів.", back: "← Портфоліо" },
+    en: { kick: "Mobile & Telegram apps · demos", h1: "Eight apps you can try right now", lead: "Booking, ordering, delivery, personal finance with an AI coach, event tickets and a language game — each one works like a real app, in English and Ukrainian.", open: "Open the app", pwa: "Mobile web apps", pwaS: "Installable to the home screen, work offline", tgs: "Telegram Mini Apps", tgsS: "Open right inside Telegram — native buttons, theme and sharing", note: "Demo apps with fictional brands — no real payments or bookings.", back: "← Portfolio" },
+    uk: { kick: "Мобільні й Telegram-застосунки · демо", h1: "Вісім застосунків, які можна спробувати просто зараз", lead: "Запис, замовлення, доставка, фінанси з AI-помічником, квитки на події й мовна гра — кожен працює як справжній застосунок, англійською та українською.", open: "Відкрити додаток", pwa: "Мобільні вебзастосунки", pwaS: "Встановлюються на головний екран, працюють офлайн", tgs: "Telegram Mini Apps", tgsS: "Відкриваються просто в Telegram — рідні кнопки, тема й поширення", note: "Демододатки з вигаданими брендами — без реальних оплат і записів.", back: "← Портфоліо" },
   };
   let lang = "en"; try { lang = JSON.parse(localStorage.getItem("demo_apps_lang")) || "en"; } catch {}
   const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  document.getElementById("grid").innerHTML = APPS.map(a => `<a class="card" href="${a.id}/"><div class="shot" style="--c:${a.c}"><iframe src="${a.id}/?embed" loading="lazy" tabindex="-1" title="${a.name}"></iframe></div>
-    <div class="body"><b>${a.name}</b><p data-d="${a.id}"></p><span class="open"><span data-t="open"></span>${arrow}</span></div></a>`).join("");
+  const cardHTML = a => `<a class="card" href="${a.id}/"><div class="shot" style="--c:${a.c}"><iframe src="${a.id}/?embed" loading="lazy" tabindex="-1" title="${a.name}"></iframe></div>
+    <div class="body"><b>${a.name}</b><p data-d="${a.id}"></p><span class="open"><span data-t="open"></span>${arrow}</span></div></a>`;
+  document.getElementById("grid").innerHTML = APPS.filter(a => !a.tg).map(cardHTML).join("");
+  document.getElementById("grid-tg").innerHTML = APPS.filter(a => a.tg).map(cardHTML).join("");
   function apply() {
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[lang][e.dataset.t]);

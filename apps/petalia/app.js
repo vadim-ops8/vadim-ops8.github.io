@@ -4,9 +4,7 @@
 (() => {
   const { icon, t, L, money } = Core;
   const S = () => Core.state;
-  const tg = window.Telegram?.WebApp;
-  const inTG = !!(tg && tg.initData);
-  const haptic = (k = "light") => { if (!inTG || !tg.isVersionAtLeast?.("6.1")) return; try { k === "success" || k === "error" ? tg?.HapticFeedback?.notificationOccurred(k) : tg?.HapticFeedback?.impactOccurred(k); } catch {} };
+  const { tg, inTG, haptic, view } = TGKit;
 
   /* ---------- catalog ---------- */
   const CATS = [
@@ -98,25 +96,6 @@
     else if (m.kind === "vase") g = `<path d="M46 40h28l-4 12c10 10 12 26 6 46H44c-6-20-4-36 6-46z" fill="#cfe6ee" opacity=".85" stroke="#9cc3d1"/><path d="M48 70c8 3 16 3 24 0v24H48z" fill="#a8d3e0" opacity=".7"/><path d="M50 56c-4 8-5 18-3 30" stroke="#fff" stroke-width="2.5" opacity=".7" fill="none" stroke-linecap="round"/>`;
     return `<svg viewBox="0 0 120 140" class="art ${cls}">${g}</svg>`;
   }
-
-  /* ---------- Telegram chrome & main button ---------- */
-  let curMain = null;
-  /* routes return {body, main:{text, act, go, disabled}}; in Telegram the native MainButton shows it, in a browser — an imitation */
-  function view(body, main, tabs) {
-    curMain = main || null;
-    if (inTG || !main) return { body, tabs };
-    return { body, tabs, dock: `<button class="tg-main ${main.disabled ? "off" : ""}" ${main.go ? `data-go="${main.go}"` : `data-act="${main.act}"`}>${main.text}</button>` };
-  }
-  function syncTG(name) {
-    if (!inTG) return;
-    const mb = tg.MainButton, isTab = ["shop", "cart", "orders"].includes(name);
-    try {
-      isTab ? tg.BackButton.hide() : tg.BackButton.show();
-      if (curMain) { mb.setParams({ text: curMain.text.replace(/<[^>]+>/g, ""), color: curMain.disabled ? (tg.themeParams.hint_color || "#a8a8a8") : "#d6456e", text_color: "#ffffff", is_active: true, is_visible: true }); }
-      else mb.hide();
-    } catch {}
-  }
-  function onMain() { if (!curMain) return; haptic("medium"); if (curMain.go) Core.go(curMain.go); else actions[curMain.act]?.({}); }
 
   /* ---------- screens ---------- */
   const cartBtn = () => `<button class="icon-btn" data-go="cart" aria-label="${t("cart")}">${icon("bag", 20)}${cartCount() ? `<span class="dot">${cartCount()}</span>` : ""}</button>`;
@@ -256,8 +235,7 @@
         Core.set(s => { s.orders.unshift({ id, no, at: Date.now(), items: s.cart, total, d: { ...s.d } }); s.cart = []; s.d.card = ""; s.d.slot = null; });
         haptic("success"); Core.toast(t("paid")); Core.go("order/" + id);
       };
-      if (inTG) { try { tg.MainButton.showProgress(); } catch {} setTimeout(() => { try { tg.MainButton.hideProgress(); } catch {} finish(); }, 1200); }
-      else { const b = document.querySelector(".tg-main"); if (b) { b.classList.add("busy"); b.innerHTML = `<span class="spin"></span>`; } setTimeout(finish, 1200); }
+      TGKit.busy(true); setTimeout(() => { TGKit.busy(false); finish(); }, 1200);
     },
     photoOk({ id }) { haptic("success"); Core.set(s => s.orders.find(o => o.id === id).okAt = Date.now()); Core.toast(t("sentCourier"), "scooter"); },
     photoChange() { Core.toast(t("floristWrite"), "info"); },
@@ -312,27 +290,14 @@
 
   function logo(s) { return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#fff0f4"/><circle cx="32" cy="26" r="9" fill="#d6456e"/><circle cx="23" cy="31" r="7" fill="#f08aa8"/><circle cx="41" cy="31" r="7" fill="#f08aa8"/><path d="M32 34v20" stroke="#4f7d43" stroke-width="3" stroke-linecap="round"/><path d="M32 46c-6-1-9-5-10-9 5 0 9 3 10 9zM32 44c5-1 8-4 9-8-5 0-8 3-9 8z" fill="#6f9e5f"/></svg>`; }
 
-  /* Telegram setup before the first render: theme colours, language, buttons */
-  if (inTG) {
-    document.documentElement.classList.add("tg");
-    try {
-      tg.ready(); tg.expand();
-      const p = tg.themeParams || {}, r = document.documentElement.style;
-      const map = { "--bg": p.bg_color, "--surface": p.secondary_bg_color, "--text": p.text_color, "--muted": p.hint_color, "--surface2": p.section_bg_color || p.secondary_bg_color };
-      for (const [k, v] of Object.entries(map)) if (v) r.setProperty(k, v);
-      if (tg.colorScheme === "dark") document.documentElement.classList.add("tg-dark");
-      tg.setHeaderColor?.("bg_color"); tg.setBackgroundColor?.("bg_color");
-      tg.MainButton.onClick(onMain); tg.BackButton.onClick(() => Core.back("shop"));
-      if (!localStorage.getItem("demo_apps_lang") && /^(uk|ru)/.test(tg.initDataUnsafe?.user?.language_code || "")) Core.lang = "uk";
-    } catch {}
-  }
+  TGKit.init({ name: "Petalia", home: "shop", tabs: ["shop", "cart", "orders"], actions, accent: "#d6456e" });
 
   Core.start({
     id: "petalia", name: "Petalia", home: "shop", state: seed, i18n, actions,
     routes: { shop, item: itemView, cart, checkout, order: orderView, orders },
     tabs: [{ route: "shop", icon: "heart", label: "tShop" }, { route: "cart", icon: "bag", label: "tCart", badge: () => cartCount() || "" }, { route: "orders", icon: "receipt", label: "tOrders", badge: () => S().orders.filter(o => stage(o) < 4).length || "" }],
     tick: r => (r === "order" || r === "shop" || r === "orders") && S().orders.some(o => stage(o) < 4),
-    after: name => syncTG(name),
+    after: name => TGKit.sync(name),
     splash: inTG ? null : () => `<div class="splash-logo">${logo(84)}<div class="h1">Petalia</div><div class="kick">Flowers · Telegram Mini App</div></div>`,
     about: {
       kind: { en: "Telegram Mini App · flower shop", uk: "Telegram Mini App · квіткова крамниця" },
@@ -347,15 +312,5 @@
     },
   });
 
-  /* browser preview: imitate the Telegram mini-app header above the app */
-  if (!inTG) {
-    const bar = document.createElement("div");
-    bar.className = "tg-bar";
-    bar.innerHTML = `<button class="tg-close" type="button">${icon("x", 16, 2.4)}<span></span></button><div class="tg-title"><b>Petalia</b><span>${"mini app"}</span></div><button class="tg-more" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>`;
-    const app = document.getElementById("app"); app.parentNode.insertBefore(bar, app);
-    const sync = () => { bar.querySelector(".tg-close span").textContent = Core.lang === "uk" ? "Закрити" : "Close"; bar.querySelector(".tg-title span").textContent = Core.lang === "uk" ? "міні-застосунок" : "mini app"; };
-    sync(); window.addEventListener("click", () => setTimeout(sync, 0));
-    bar.querySelector(".tg-close").onclick = () => Core.toast(Core.lang === "uk" ? "У Telegram ця кнопка закриває застосунок" : "In Telegram this closes the mini app", "info");
-    bar.querySelector(".tg-more").onclick = () => Core.toast(Core.lang === "uk" ? "Меню бота — лише в Telegram" : "Bot menu — only inside Telegram", "info");
-  }
+  TGKit.mount();
 })();

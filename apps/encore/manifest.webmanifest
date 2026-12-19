@@ -1,0 +1,18 @@
+{
+  "name": "Encore",
+  "short_name": "Encore",
+  "description": "Concert & theatre tickets as a Telegram Mini App — events, interactive seat map, QR tickets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f0f14",
+  "theme_color": "#0f0f14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
