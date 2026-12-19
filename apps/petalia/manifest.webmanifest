@@ -1,0 +1,18 @@
+{
+  "name": "Petalia",
+  "short_name": "Petalia",
+  "description": "Flower shop as a Telegram Mini App — catalog, bouquet options, delivery slots, photo before delivery.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

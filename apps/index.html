@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App Demos</title>
-<meta name="description" content="Five mobile web app demos: barbershop booking, coffee ordering, fitness club, restaurant delivery and a finance app with an AI coach. English / Ukrainian, installable PWAs.">
+<meta name="description" content="Six mobile web app demos: barbershop booking, coffee ordering, fitness club, restaurant delivery a finance app with an AI coach and a Telegram Mini App flower shop. English / Ukrainian, installable PWAs.">
 <meta name="theme-color" content="#f4f1ec">
 <link rel="icon" href="food/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,12 +53,13 @@
     { id: "barber", name: "Brass & Blade", c: "#1a1612", d: { en: "Barbershop booking: services, barbers, live slots, loyalty stamps.", uk: "Запис у барбершоп: послуги, майстри, вільний час, картка лояльності." } },
     { id: "cafe", name: "Moka Lane", c: "#eadfce", d: { en: "Coffee ordering: drink builder, pickup orders, stars rewards.", uk: "Замовлення кави: конструктор напою, самовивіз, бонусні зірки." } },
     { id: "fitness", name: "Forge", c: "#14181d", d: { en: "Fitness club: class schedule, booking, membership pass, progress.", uk: "Фітнес-клуб: розклад, запис на заняття, абонемент, прогрес." } },
+    { id: "petalia", name: "Petalia", c: "#f6dbe4", d: { en: "Telegram Mini App flower shop: bouquets, delivery slots, photo before delivery.", uk: "Квіткова крамниця як Telegram Mini App: букети, доставка, фото перед відправкою." } },
     { id: "money", name: "Wisp", c: "#e3e5f5", d: { en: "Personal finance with an AI coach: budgets, savings goals, tasks.", uk: "Фінансовий менеджер з AI-помічником: бюджети, цілі, задачі." } },
     { id: "food", name: "Basilico", c: "#f3e4d4", d: { en: "Italian restaurant: pizza builder, delivery tracking, table booking.", uk: "Італійський ресторан: конструктор піци, відстеження доставки, бронювання столика." } },
   ];
   const T = {
-    en: { kick: "Mobile web apps · demos", h1: "Five apps you can try right now", lead: "Booking, ordering, memberships, delivery and personal finance with an AI coach — each one works like a real app, in English and Ukrainian, and installs to the home screen.", open: "Open the app", note: "Demo apps with fictional brands — no real payments or bookings.", back: "← Portfolio" },
-    uk: { kick: "Мобільні вебдодатки · демо", h1: "П’ять додатків, які можна спробувати просто зараз", lead: "Запис, замовлення, абонементи, доставка й фінанси з AI-помічником — кожен працює як справжній додаток, англійською та українською, і встановлюється на головний екран.", open: "Відкрити додаток", note: "Демододатки з вигаданими брендами — без реальних оплат і записів.", back: "← Портфоліо" },
+    en: { kick: "Mobile web apps · demos", h1: "Six apps you can try right now", lead: "Booking, ordering, memberships, delivery, personal finance with an AI coach and a Telegram Mini App — each one works like a real app, in English and Ukrainian, and installs to the home screen.", open: "Open the app", note: "Demo apps with fictional brands — no real payments or bookings.", back: "← Portfolio" },
+    uk: { kick: "Мобільні вебдодатки · демо", h1: "Шість додатків, які можна спробувати просто зараз", lead: "Запис, замовлення, абонементи, доставка, фінанси з AI-помічником і Telegram Mini App — кожен працює як справжній додаток, англійською та українською, і встановлюється на головний екран.", open: "Відкрити додаток", note: "Демододатки з вигаданими брендами — без реальних оплат і записів.", back: "← Портфоліо" },
   };
   let lang = "en"; try { lang = JSON.parse(localStorage.getItem("demo_apps_lang")) || "en"; } catch {}
   const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
