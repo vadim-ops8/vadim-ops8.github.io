@@ -1,0 +1,18 @@
+{
+  "name": "Basilico",
+  "short_name": "Basilico",
+  "description": "Italian restaurant app — delivery, pizza builder, live order tracking, table booking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f2",
+  "theme_color": "#fbf7f2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+:root {
+  --bg: #12100d; --surface: #1d1a16; --surface2: #2a2620; --line: rgba(243,237,226,.09);
+  --text: #f3ede2; --muted: #9d9384; --accent: #d4a85a; --accent-ink: #17130d;
+  --font-display: "Playfair Display", Georgia, serif; --font-body: "Manrope", system-ui, sans-serif;
+  --stage-bg: radial-gradient(1200px 700px at 70% 40%, #241d14, #0b0a08 70%); --stage-text: #f3ede2; --stage-muted: #8f8574;
+}
+body { background: var(--stage-bg); }
+.h1, .h2, .about h1 { font-weight: 600; }
+
+/* home */
+.hero { position: relative; overflow: hidden; border-radius: 24px; padding: 26px 22px 22px; background: linear-gradient(150deg, #2c241a, #17140f 70%); border: 1px solid var(--line); }
+.hero .h1 { white-space: pre-line; font-size: 31px; margin: 8px 0 10px; }
+.hero p { margin-bottom: 20px; max-width: 250px; }
+.hero .kick { color: var(--accent); }
+.hero-pole { position: absolute; right: -18px; top: -20px; width: 70px; height: 240px; border-radius: 35px; transform: rotate(18deg); opacity: .22;
+  background: repeating-linear-gradient(135deg, #d4a85a 0 14px, #f3ede2 14px 28px, #8b2f2a 28px 42px, #f3ede2 42px 56px); animation: pole 4s linear infinite; background-size: 100% 200%; }
+@keyframes pole { to { background-position: 0 -79px; } }
+.next { border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: linear-gradient(150deg, #2a2219, var(--surface)); }
+.svc-tile { width: 150px; display: grid; gap: 3px; text-align: left; padding: 16px; border-radius: 20px; background: var(--surface); }
+.svc-tile .ic { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 10px; }
+.svc-tile b { font-size: 14.5px; line-height: 1.25; min-height: 36px; }
+.price { color: var(--accent); font-weight: 800; }
+.barber-tile { width: 132px; display: grid; gap: 2px; text-align: left; }
+.barber-tile svg { width: 132px; height: 150px; margin-bottom: 8px; }
+.stars { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); fill: var(--accent); font-size: 12.5px; }
+.stars svg { fill: var(--accent); }
+.stars b { color: var(--text); }
+.loyalty { border-radius: 22px; padding: 20px; color: #1b150d; background: linear-gradient(135deg, #e7c27c, #b98a3e); box-shadow: 0 14px 30px rgba(185,138,62,.18); }
+.loyalty .kick { color: rgba(27,21,13,.6); }
+.loyalty .h2 { color: #1b150d; margin-top: 2px; }
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+.stamps i { aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(27,21,13,.35); display: grid; place-items: center; color: rgba(27,21,13,.55); }
+.stamps i.on { border: 0; background: #1b150d; color: #e7c27c; }
+.shop .map { border-radius: 14px; overflow: hidden; height: 110px; }
+.shop .map svg { width: 100%; height: 100%; display: block; }
+
+/* booking */
+.svc-row { display: flex; gap: 14px; align-items: center; text-align: left; padding: 16px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s, background .2s; }
+.svc-row.on { box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.svc-row .meta { display: flex; align-items: center; gap: 5px; margin-top: 8px; color: var(--muted); }
+.svc-row .meta .price { margin-left: auto; font-size: 15px; }
+.pick-row { display: flex; gap: 14px; align-items: center; text-align: left; padding: 12px 16px 12px 12px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s; }
+.pick-row.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.pick-row svg[viewBox="0 0 80 80"] { border-radius: 16px; }
+.any-av { border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); flex-shrink: 0; }
+.month { margin: 18px 0 10px; font-weight: 700; }
+.days { padding-bottom: 8px; }
+.day { width: 58px; height: 74px; border-radius: 18px; background: var(--surface); display: grid; place-content: center; gap: 2px; text-align: center; transition: all .2s; }
+.day span { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+.day b { font-size: 20px; }
+.day.on { background: var(--accent); color: var(--accent-ink); }
+.day.on span { color: rgba(23,19,13,.7); }
+.slot-h { margin: 18px 0 10px; font-weight: 700; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slots .chip { justify-content: center; height: 42px; }
+.when { display: grid; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.when div { display: flex; gap: 10px; align-items: center; }
+.when svg { color: var(--accent); }
+.line { padding: 8px 0; }
+.line.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 14px; font-size: 17px; }
+.ticket { display: grid; gap: 12px; text-align: left; border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.ticket svg { vertical-align: -2px; color: var(--accent); }
+
+/* bookings */
+.datebox { width: 56px; height: 62px; border-radius: 16px; background: var(--surface2); display: grid; place-content: center; text-align: center; flex-shrink: 0; }
+.datebox span { font-size: 11px; text-transform: uppercase; color: var(--accent); font-weight: 800; letter-spacing: .06em; }
+.datebox b { font-size: 22px; line-height: 1; margin-top: 2px; }
+.bk.cancelled { opacity: .55; }
+.bk svg[viewBox="0 0 80 80"] { border-radius: 6px; }
+
+/* profile */
+.me { display: flex; align-items: center; gap: 14px; }
+.initials { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 20px; background: linear-gradient(135deg, #e7c27c, #b98a3e); color: #1b150d; }
+
+/* barber profile */
+.bp-hero { position: relative; height: 330px; overflow: hidden; }
+.bp-hero > svg { width: 100%; height: auto; margin-top: -30px; }
+.bp-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, var(--bg)); }
+.bp-top { position: absolute; top: 12px; left: 16px; }
+.bp-top .icon-btn { background: rgba(0,0,0,.35); backdrop-filter: blur(8px); }
+.bp-body { margin-top: -40px; position: relative; }
+
+.splash-logo { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.splash-logo .kick { color: var(--accent); }

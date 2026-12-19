@@ -1,0 +1,18 @@
+{
+  "name": "Moka Lane",
+  "short_name": "Moka Lane",
+  "description": "Coffee shop ordering app — menu, drink builder, pickup orders, rewards.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efe6",
+  "theme_color": "#f6efe6",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
