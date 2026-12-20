@@ -114,4 +114,5 @@ body { background: radial-gradient(900px 640px at 72% 30%, #fff7e6, #e9defd); }
 
 html.tg-dark .opt.right, html.tg-dark .opt.wrong { color: #111; }
 html.tg-dark .invite, html.tg-dark .lb.me { background: rgba(108,60,240,.18); }
-@media (max-width: 360px) { .card-q .word { font-size: 28px; } .opt { font-size: 14.5px; } .goal-ring { transform: scale(.85); margin: -9px; } }
+.goal-card > div:last-child { flex: 1; min-width: 0; }
+@media (max-width: 360px) { .goal-card { gap: 10px; padding: 14px; } .week { gap: 2px; } .week i { width: 20px; height: 20px; font-size: 11px; } .card-q .word { font-size: 28px; } .opt { font-size: 14.5px; } .goal-ring { transform: scale(.85); margin: -9px; } }

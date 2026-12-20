@@ -10,7 +10,10 @@
 
   const tg = window.Telegram?.WebApp;
   const inTG = !!(tg && tg.initData);
-  let cur = null, cfg = null;
+  let cur = null, cfg = null, route = null;
+  /* set by the launcher (apps/tg/) when an app is opened from it: home screens then get a way back */
+  let hub = null; try { hub = sessionStorage.getItem("tg_hub"); } catch {}
+  const toHub = () => { K.haptic("light"); location.href = hub; };
 
   const K = window.TGKit = {
     tg, inTG,
@@ -33,9 +36,10 @@
 
     /* call from Core's after() hook: shows the native buttons for the current route */
     sync(name) {
+      route = name;
       if (!inTG) return;
       try {
-        cfg.tabs.includes(name) ? tg.BackButton.hide() : tg.BackButton.show();
+        cfg.tabs.includes(name) && !hub ? tg.BackButton.hide() : tg.BackButton.show();
         if (cur && !cur.hidden) tg.MainButton.setParams({ text: cur.text.replace(/<[^>]+>/g, ""), color: cur.disabled ? (tg.themeParams.hint_color || "#a8a8a8") : cfg.accent, text_color: "#ffffff", is_active: true, is_visible: true });
         else tg.MainButton.hide();
       } catch {}
@@ -68,7 +72,7 @@
         if (tg.colorScheme === "dark") root.classList.add("tg-dark");
         tg.setHeaderColor?.("bg_color"); tg.setBackgroundColor?.("bg_color");
         tg.MainButton.onClick(onMain);
-        tg.BackButton.onClick(() => Core.back(c.home));
+        tg.BackButton.onClick(() => hub && c.tabs.includes(route) ? toHub() : Core.back(c.home));
         let stored = null; try { stored = localStorage.getItem("demo_apps_lang"); } catch {}
         if (!stored && /^(uk|ru)/.test(tg.initDataUnsafe?.user?.language_code || "")) Core.lang = "uk";
       } catch {}
@@ -82,9 +86,12 @@
       bar.innerHTML = `<button class="tg-close" type="button">${Core.icon("x", 16, 2.4)}<span></span></button><div class="tg-title"><b>${cfg.name}</b><span></span></div><button class="tg-more" type="button" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>`;
       const app = document.getElementById("app"); app.parentNode.insertBefore(bar, app);
       const uk = () => Core.lang === "uk";
-      const sync = () => { bar.querySelector(".tg-close span").textContent = uk() ? "Закрити" : "Close"; bar.querySelector(".tg-title span").textContent = uk() ? "міні-застосунок" : "mini app"; };
+      const sync = () => { bar.querySelector(".tg-close span").textContent = hub ? (uk() ? "Усі" : "All apps") : uk() ? "Закрити" : "Close"; bar.querySelector(".tg-title span").textContent = uk() ? "міні-застосунок" : "mini app"; };
       sync(); window.addEventListener("click", () => setTimeout(sync, 0));
-      bar.querySelector(".tg-close").onclick = () => Core.toast(uk() ? "У Telegram ця кнопка закриває застосунок" : "In Telegram this closes the mini app", "info");
+      if (hub) {
+        bar.querySelector(".tg-close").innerHTML = `${Core.icon("left", 18, 2.4)}<span></span>`;
+        bar.querySelector(".tg-close").onclick = toHub; sync();
+      } else bar.querySelector(".tg-close").onclick = () => Core.toast(uk() ? "У Telegram ця кнопка закриває застосунок" : "In Telegram this closes the mini app", "info");
       bar.querySelector(".tg-more").onclick = () => Core.toast(uk() ? "Меню бота — лише в Telegram" : "Bot menu — only inside Telegram", "info");
     },
   };
